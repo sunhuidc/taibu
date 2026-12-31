@@ -1,0 +1,27 @@
+name: Sync Fork and Mirror to Gitee
+on:
+  schedule:
+    - cron: '0 */2 * * *'   # 每2小时同步一次，可按需调整
+  workflow_dispatch:        # 支持手动触发
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write       # 需要此权限来更新仓库内容
+    steps:
+      # 步骤1：同步 Fork 与上游仓库
+      - name: Sync Fork with upstream
+        uses: aormsby/Fork-Sync-With-Upstream-action@v3.4
+        with:
+          upstream_repository: hhszzzz/taibu
+          upstream_branch: master
+          target_branch: master
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+
+      # 步骤2：将同步后的代码推送到 Gitee
+      - name: Mirror to Gitee
+        uses: wearerequired/git-mirror-action@v1
+        with:
+          src: 'https://github.com/${{ github.repository }}.git'
+          dst: 'https://${{ secrets.GITEE_USERNAME }}:${{ secrets.GITEE_TOKEN }}@gitee.com/luren9/taibu.git'
