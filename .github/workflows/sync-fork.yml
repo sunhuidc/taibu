@@ -23,5 +23,5 @@ jobs:
       - name: Mirror to Gitee
         uses: wearerequired/git-mirror-action@v1
         with:
-          src: 'https://github.com/${{ github.repository }}.git'
-          dst: 'https://${{ secrets.GITEE_USERNAME }}:${{ secrets.GITEE_TOKEN }}@gitee.com/luren9/taibu.git'
+          source-repo: 'https://github.com/${{ github.repository }}.git'
+          destination-repo: 'https://${{ secrets.GITEE_USERNAME }}:${{ secrets.GITEE_TOKEN }}@gitee.com/luren9/taibu.git'
